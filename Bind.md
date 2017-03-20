@@ -62,7 +62,7 @@ Dans /srv/docker/bind/bind/lib# créer le fichier wt1.ephec-ti.be.hosts:
         NS      IN      A       ipAddr	
         www     IN      A       ipAddr
 
-*Attention ce fichier de zone n'est qu'un exemple, il faudra biensur l'adapter à votre configuration*
+*Attention ce fichier de zone n'est qu'un exemple, il faudra donc l'adapter à votre configuration*
 
 Le numéro de série est par convention nommé de la manière suivant: AAAA/MM/JJ/NUM(l'année, le jour, le mois et un nombre à 2 chiffres représentant le nombre de fois que le fichier aura été modifier). Il sera incrémenté à chaque changement du fichier de zone, si plusieurs changements successifs surviennent, une seule incrémentation suffira. Il permet au NS(name server) de savoir si le fichier de zone a été modifier ou non.
 
