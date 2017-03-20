@@ -54,11 +54,62 @@ Il faut par la suite changer ses permissions:
 
     chown -R $USER:$USER /var/www/wt1.ephec-ti.be/public_html/
 
-Nous pouvons maintenant passer à la création des virtuals host, pour celaa
+Nous pouvons maintenant passer à la création des virtuals host, pour cela
 Dans **/etc/apache2/sites-available** et y créer le fichier wtx.ephec-ti.be.conf(ce sera le fichier dans lequel nous viendrons configurer le virtual host):
 
     nano wt1.ephec-ti.be.conf
 
 Il y a plusieurs points important à relever:
 
+  * <VirtualHost *:80> Via le port 80
+  * ServerAdmin: adresse mail du webmaster
+  * ServerName: <url du site>
+  * ServerAlias: <autre possible du site>
+  * DocumentRoot: pointe vers le site(données à afficher), dans notre cas index.html
 
+    <VirtualHost *:80>
+
+        # The ServerName directive sets the request scheme, hostname and port that
+        # the server uses to identify itself. This is used when creating
+        # redirection URLs. In the context of virtual hosts, the ServerName
+        # specifies what hostname must appear in the request's Host: header to
+        # match this virtual host. For the default virtual host (this file) this
+        # value is not decisive as it is used as a last resort host regardless.
+        # However, you must set it for any further virtual host explicitly.
+        #ServerName www.example.com
+
+        ServerAdmin webmaster@mail.com
+        ServerName <url du site>
+        ServerAlias <autre possible du site>
+        DocumentRoot /var/www/<url du site>/public_html
+
+        # Available loglevels: trace8, ..., trace1, debug, info, notice, warn,
+        # error, crit, alert, emerg.
+        # It is also possible to configure the loglevel for particular
+        # modules, e.g.
+        #LogLevel info ssl:warn
+
+        ErrorLog ${APACHE_LOG_DIR}/error.log
+        CustomLog ${APACHE_LOG_DIR}/access.log combined
+
+        # For most configuration files from conf-available/, which are
+        # enabled or disabled at a global level, it is possible to
+        # include a line for only one particular virtual host. For example the
+        # following line enables the CGI configuration for this host only
+        # after it has been globally disabled with "a2disconf".
+        #Include conf-available/serve-cgi-bin.conf
+
+    </VirtualHost>
+
+Dans /etc/apache2/sites-available, créer un lien avec le fichier récemment créer grace à la commande suivante:
+
+    a2ensite wt1.ephec-ti.be
+
+Nous pouvons enfin placer notre site dans son répertoire.
+
+Attention il faudra réittérer ces étapes pour les trois sites.
+
+Il est important de noter qu'il faudra relancer le service apache pour que les modifications soient prises en comptes.
+Pour se faire, rentrer dans le conteneur en shell et utiliser la commande suivante:
+
+    service apache2 reload    
