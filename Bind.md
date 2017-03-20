@@ -1,5 +1,6 @@
 **Introduction**
 
+Le service DNS(Domain Name Service) est un service permettant la traduction de noms d'hôtes/noms de domaines(FQDN fully Qualified Domain Name) en adresses IPv4. Par exemple, www.wt1.ephec-ti.be aura l'ip 193.168.0.1 . Cela nous permet donc de ne devoir se souvenir des adresses ip.
 
 **Récupération de l'image docker**
 
@@ -58,10 +59,14 @@ Dans /srv/docker/bind/bind/lib# créer le fichier wt1.ephec-ti.be.hosts:
 				604800				; Expire
 				43200 )				; Negative Cache TTL
 	@       IN      NS      ns.wt1.ephec-ti.be.
-        NS      IN      A       51.254.212.176	
-        www     IN      A       51.255.42.209
+        NS      IN      A       ipAddr	
+        www     IN      A       ipAddr
 
 *Attention ce fichier de zone n'est qu'un exemple, il faudra biensur l'adapter à votre configuration*
+
+Le numéro de série est par convention nommé de la manière suivant: AAAA/MM/JJ/NUM(l'année, le jour, le mois et un nombre à 2 chiffres représentant le nombre de fois que le fichier aura été modifier). Il sera incrémenté à chaque changement du fichier de zone, si plusieurs changements successifs surviennent, une seule incrémentation suffira. Il permet au NS(name server) de savoir si le fichier de zone a été modifier ou non.
+
+On retrouve la liste des NS de la zone dans la partie inférieur du fichier de configuration. Leur nombre, adresse ip et nom dépendront de vous et de votre propre configuration.
 
 **Validations et Reload de bind**
 
