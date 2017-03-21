@@ -2,7 +2,10 @@
 ##WoodyToys Spécifications
 
 **But du projet**
-A remplir
+
+  Le but du projet est de mettre en place une infrastructure réseaux conformément aux spécifications d'une entreprise fictive. Pour ce faire, nous avons reçu l'accès à un VPS OVH que nous devons configurer pour mettre en place les différentes infrastructures. 
+
+  Nous devons aussi utiliser docker pour la configuration des différentes infrastructures aux travers des images et conteneur docker.
 ___
 
 **Schéma logique**
