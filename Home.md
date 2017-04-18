@@ -10,9 +10,10 @@ ___
 
 **Schéma logique**
 
+![schema_Logique](https://github.com/he201287/Admin_Syst_Res_VPS_OVH/blob/master/Wiki_Files/Schema_Logique.PNG)
 
 ___
 
 **Schéma physique**
 
-à remplir
+![Schema_Physique](https://github.com/he201287/Admin_Syst_Res_VPS_OVH/blob/master/Wiki_Files/Schema_Physique.PNG)
