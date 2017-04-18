@@ -28,7 +28,7 @@ Cette commande à plusieurs paramètre :
 
   -p pour publier le port sur lequel tournera le conteneur
 
-  -v pour monter des volumes de la machine hôte sur le conteneur(Attention vu que ces volumes seront vides au lancement du 
+  -v pour monter des volumes de la machine hôte sur le conteneur (Attention vu que ces volumes seront vides au lancement du 
 conteneur, il faudra au préalable lancer le conteneur sans volume pour copier les fichiers de configs du conteneur vers la 
 machine hôte puis relancer le conteneur en montant les volumes) Les volumes permettent d'assurer une certaine persistence des données et facilitent le maintient et la modification des fichiers de configurations et la récupération des logs.
 
@@ -55,7 +55,7 @@ Il faut par la suite changer ses permissions:
     chown -R $USER:$USER /var/www/wt1.ephec-ti.be/public_html/
 
 Nous pouvons maintenant passer à la création des virtuals host, pour cela
-Dans **/etc/apache2/sites-available** et y créer le fichier wtx.ephec-ti.be.conf(ce sera le fichier dans lequel nous viendrons configurer le virtual host):
+Dans **/etc/apache2/sites-available** et y créer le fichier wtx.ephec-ti.be.conf (ce sera le fichier dans lequel nous viendrons configurer le virtual host):
 
     nano wt1.ephec-ti.be.conf
 
@@ -101,7 +101,7 @@ Il y a plusieurs points important à relever:
 
     </VirtualHost>
 
-Dans /etc/apache2/sites-available, créer un lien avec le fichier récemment créer grace à la commande suivante:
+Dans /etc/apache2/sites-available, créer un lien avec le fichier récemment crée grace à la commande suivante:
 
     a2ensite wt1.ephec-ti.be
 
