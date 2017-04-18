@@ -1,6 +1,6 @@
 **Introduction**
 
-Le service DNS(Domain Name Service) est un service permettant la traduction de noms d'hôtes/noms de domaines(FQDN fully Qualified Domain Name) en adresses IPv4. Par exemple, www.wt1.ephec-ti.be aura l'ip 193.168.0.1 . Cela nous permet donc de ne devoir se souvenir des adresses ip.
+Le service DNS (Domain Name Service) est un service permettant la traduction de noms d'hôtes/noms de domaines (FQDN fully Qualified Domain Name) en adresses IPv4. Par exemple, www.wt1.ephec-ti.be aura l'ip 193.168.0.1 . Cela nous permet donc de ne devoir se souvenir des adresses ip.
 
 **Récupération de l'image docker**
 
@@ -34,7 +34,7 @@ Pour rentrer dans le conteneur:
 
 **Configuration**
 
-Le [Tutoriel de Samir Naik](www.damagehead.com/blog/2015/04/28/deploying-a-dns-server-using-docker/) peut s'avérer utile pour la configuration de bind.
+Le [Tutoriel de Samir Naik] (www.damagehead.com/blog/2015/04/28/deploying-a-dns-server-using-docker/) peut s'avérer utile pour la configuration de bind.
 
 Pour le fichier de zone, éditer le fichier named.conf.local
 
