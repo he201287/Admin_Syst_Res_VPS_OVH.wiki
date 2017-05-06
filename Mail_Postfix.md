@@ -43,7 +43,7 @@ Les variables utilisées dans notre cas sont:
 * -e ENABLE_POP3=1     //Pour activer pop3, nécessaire pour pouvoir utiliser fetchmail dans notre cas. Ce protocol permet de récupérer les mails en téléchargeant les messages.
 * -e DMS_DEBUG=1       //Permet d'activer 
 
-*Les variables d'environnements sont désactivées par défaut, pour les activer, il suffit de les mettres à 1 de la même manière que dans l'example de la commande run*
+*Les variables d'environnements sont désactivées par défaut, pour les activer, il suffit de les mettres à 1 de la même manière que dans l'exemple de la commande run*
 
 **Configuration**
 
