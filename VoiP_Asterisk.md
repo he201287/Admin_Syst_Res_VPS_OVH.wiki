@@ -116,6 +116,8 @@ C'est ici que nous configurons les contexte. Nous allons, dans ces contextes, po
 
 On définit ici les configurations du contexte exemple. Cela veut dire pour l'instant que les utilisateurs de ce contexte ne pourront recevoir des appels que des autres utilisateurs de ce contexte. A présent, en passant un appel à l'extension 1001 ou 1002, les utilisateur exemple1 et exemple2 seront appelés si l'appel est également passé depuis une extensions dans le contexte. Dans ce cas précis, seuls ces 2 utilisateurs pourront s'appeler grâce à un softphone par exemple. 
 
+ps : Il faut évidemment redémarrer le service/container pour que les configurations soient effectives
+
 ![Configuration du softphone](https://github.com/he201287/Admin_Syst_Res_VPS_OVH/blob/master/Wiki_Files/exConfSoftphone.PNG)
 
 
