@@ -60,11 +60,60 @@ Celui-ci est un fichier de configuration assez simple. Nous ne devons configurer
     rtpstart=10002
     rtpend=10029
 
-C'est tout pour rtp.conf
-
+C'est tout pour rtp.conf.
 
 **sip.conf**
+
+Celui-ci est le fichier où nous allons pouvoir créer des utilisateurs pour notre système de téléphonie. On y trouvera premièrement la configuration globale pour le protocole SIP. 
+
+    [general]
+    alwaysauthreject=yes           
+    allowguest=no                   
+    context=default                 ; un contexte par défaut pour les appels entrants
+    allowoverlap=no                  
+    udpbindaddr=0.0.0.0              
+    tcpenable=no                    
+    tcpbindaddr=0.0.0.0             
+    transport=udp                   
+    bindaddr=0.0.0.0
+    nat=force_rport
+    hassip=yes                      ; active l'utilisation du protocole SIP
+    hasiax=yes                      ; pareil pour IAX
+    deny=85.93.93.173/255.255.255.255  ; sert a empecher une certaine IP d'utiliser le service
+
+On peut ensuite définir nos propres configurations. Grâce à une certaine syntaxe, on peut créer nos propres configurations réutilisables. Voici un exemple : 
+
+    [exemple](!)
+    type=friend               ; Signifie que l'utilisateur sera user et peer (passer et recevoir des appels)
+                              ; asterisk creera 2 objets, un user et un peer, avec le meme nom
+    host=dynamic              ; rend l'hote utilise par l'utilisateur dynamique
+    disallow=all
+    allow=ulaw
+    qualifyfreq=x             ; va monitorer l'utilisateur toutes les x ms
+    qualify=yes
+    dtmfmode=rfc2833
+    context=exemple           ; tous les utilisateurs de type exemple vont etre dans le contexte exemple
+
+On peut ensuite créer des utilisateurs de ce type exemple. Toutes les configurations vont donc s'appliquer à ces utilisateurs : 
+
+    [exemple1](exemple)
+    secret=exempleDeMotDePasse
+    
+    [exemple2](exemple)
+    secret=exempleDeMotDePasse
+
+
+On peut rajouter des configurations qui seront spécifiques à cet utilisateur, comme par exemple le mot de passe (secret).
+
 **extensions.conf**
 
+C'est ici que nous configurons les contexte. Nous allons, dans ces contextes, pouvoir définir les extensions pour les utilisateurs et les actions lors de tentatives d'appel de ces extensions.  
+
+    [exemple]
+    exten => 1001,1,Dial(SIP/exemple1,10)   ; exten => extension,priorite,action(utilisateur,temps)
+    exten => 1002,1,Dial(SIP/exemple2,10)
+
+
+On définit ici les configurations du contexte exemple. Cela veut dire pour l'instant que les utilisateurs de ce contexte ne pourront recevoir des appels que des autres utilisateurs de ce contexte. A présent, en passant un appel à l'extension 1001 ou 1002, les utilisateur exemple1 et exemple2 seront appelés si l'appel est également passé depuis une extensions dans le contexte. Dans ce cas précis, seuls ces 2 utilisateurs pourront s'appeler grâce à un softphone par exemple. 
 
 
