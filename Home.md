@@ -10,10 +10,12 @@ ___
 
 **Schéma logique**
 
-![schema_Logique](https://github.com/he201287/Admin_Syst_Res_VPS_OVH/blob/master/Wiki_Files/Schema_Logique.PNG)
+![schema_Logique](https://github.com/he201287/Admin_Syst_Res_VPS_OVH/blob/master/Wiki_Files/schema_logique.png)
 
+
+PS : Nous désirons, dans le futur, réunir les deux VPS de manière à ce que logiquement ils paraissent n'être qu'un. Il faut également que le container VoIP se trouve sous le reverse proxy. 
 ___
 
 **Schéma physique**
 
-![Schema_Physique](https://github.com/he201287/Admin_Syst_Res_VPS_OVH/blob/master/Wiki_Files/Schema_Physique.PNG)
+![Schema_Physique](https://github.com/he201287/Admin_Syst_Res_VPS_OVH/blob/master/Wiki_Files/schema_physique.png)
