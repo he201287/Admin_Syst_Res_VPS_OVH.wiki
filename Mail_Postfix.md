@@ -33,6 +33,10 @@ Il faudra ensuite lancer le conteneur:
 * -p ouvrir les ports nécessaires au bon fonctionnement de l'image
 * -e utiliser pour activer les variables d'environnements disponibles pour le conteneur, nous listerons et expliquerons les plus importantes dans le points suivant
 
+Pour rentrer dans le conteneur en mode console:
+
+    sudo docker exec -ti nom/id_du_conteneur bash
+
 **Variables d'environnements**
 
 L'image que nous utilisons dispose de nombreuses variables d'environnements, nous détaillerons dans ce point les plus intéressantes et celles utilisées dans notre configuration de l'image.
@@ -107,14 +111,25 @@ Le troisième fichier est le fichier de configuration de fetchmail, fecthmail.cf
     poll 'pop3.example.com' proto pop3
     	    user 'username'
 	    pass 'secret'
-	    is 'user2@domain.tld'
+	    is 'user@domain.tld'
 	    ssl
+
+*Il faudra répliquer cette configuration pour chaque utilisateur*
 
 **Application des modifications**
 
-sudo /etc/init.d/postfix reload
-sudo /etc/init.d/postfix restart
+N'oublier pas de relancer le service pour que les modifications de configuration soient prisent en compte:
 
+    sudo /etc/init.d/postfix reload
+    ou
+    sudo /etc/init.d/postfix restart
+
+*Ces deux commandes se font à l'intérieur du conteneur*
 
 **Vérifications**
 
+Vous pouvez vérifier le bon fonctionnement en testant l'envoi de mail avec la commande sendmail dans le conteneur ou avec telnet en dehors du conteneur.
+
+Pour tout autres problèmes de configuration, je vous conseille de démarrer le conteneur avec la variable d'environnement DMS_DEBUG mise à 1 et d'effectuer la commande suivante: 
+
+    docker logs nom/id_du_conteneur 
