@@ -1,5 +1,5 @@
-#Groupe WT1
-##WoodyToys Spécifications
+# Groupe WT1
+## WoodyToys Spécifications
 
 **But du projet**
 
