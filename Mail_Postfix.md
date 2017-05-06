@@ -94,13 +94,21 @@ Ce qui devrait vous renvoyer ceci:
         ./setup.sh debug inspect
         ./setup.sh debug login <commands>
 
-Dans un premier temps, configurer deux utilisateurs pour pouvoir tester le mail par la suite, vous pouvez le faire à l'aide du script au dessus.
-
 L'image a besoin de 3 fichiers de configs pour avoir un fonctionnement basique sans erreur, ces fichiers seront monter en volume au chemin suivant /tmp/docker-mailserver/ dans un directory config.
+
+Dans un premier temps, configurer deux utilisateurs pour pouvoir tester le mail par la suite, vous pouvez le faire à l'aide du script au dessus. A la suite de cette opération, un fichier postifx-accounts.cf reprenant les informations sur vos comptes mail devrait s'être généré.
 
 Un fois vos utilisateurs créés, vous pourrez configurer votre DKIM(Domain Keys Indentified Mail), c'est une méthode d'authentification par cryptage pour déterminer si l'email entrant provient d'un système autorise et pour prévenir les spammers du vols d'identités d'entités légitimes(dans notre cas de compte mail).
 
-Pour ce faire, utiliser le script setup.sh décris ci-dessus pour générer les clefs(Attention il vous faut impérativement avoir créer vos comptes mail au préalable). Une fois l'opération terminée, copier le contenu du fichier config/opendkim/keys/domain.tld/mail.txt présent dans votre fichier fraichement généré à la fin de votre fichier de zone (domain.tld.hosts).
+Pour ce faire, utiliser le script setup.sh décris ci-dessus pour générer les clefs(Attention il vous faut impérativement avoir créer vos comptes mail au préalable). Une fois l'opération terminée, copier le contenu du fichier config/opendkim/keys/domain.tld/mail.txt présent dans votre fichier fraichement généré à la fin de votre fichier de zone (domain.tld.hosts). Vous devrez également rajouter un record MX dans ce fichier de zone reprenant les informations de votre serveur mail(pour cette partie, retournez voir la partie sur Bind).
+
+Le troisième fichier est le fichier de configuration de fetchmail, fecthmail.cf. Il aura le schéma suivant pour une configuration avec le protocole POP3:
+
+    poll 'pop3.example.com' proto pop3
+    	    user 'username'
+	    pass 'secret'
+	    is 'user2@domain.tld'
+	    ssl
 
 **Application des modifications**
 
