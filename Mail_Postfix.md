@@ -110,7 +110,7 @@ Le troisième fichier est le fichier de configuration de fetchmail, fecthmail.cf
 
     poll 'pop3.example.com' proto pop3
     	    user 'username'
-	    pass 'secret'
+	    password 'secret'
 	    is 'user@domain.tld'
 	    ssl
 
