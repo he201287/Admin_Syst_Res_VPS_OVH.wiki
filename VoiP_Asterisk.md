@@ -30,11 +30,11 @@ On peut ensuite lancer le container avec les volumes. Attention, il y a ici une 
     -p 4569:4569/udp \
     -p 5060:5060/udp \
     -p 10001:10001/udp \
-    -v /home/steffi/asterisk/sip.conf:/etc/asterisk/sip.conf \
-    -v /home/steffi/asterisk/rtp.conf:/etc/asterisk/rtp.conf \
-    -v /home/steffi/asterisk/iax.conf:/etc/asterisk/iax.conf \
-    -v /home/steffi/asterisk/extensions.conf:/etc/asterisk/extensions.conf \
-    -v /home/steffi/asterisk/users.conf:/etc/asterisk/users.conf \
+    -v /home/user/asterisk/sip.conf:/etc/asterisk/sip.conf \
+    -v /home/user/asterisk/rtp.conf:/etc/asterisk/rtp.conf \
+    -v /home/user/asterisk/iax.conf:/etc/asterisk/iax.conf \
+    -v /home/user/asterisk/extensions.conf:/etc/asterisk/extensions.conf \
+    -v /home/user/asterisk/users.conf:/etc/asterisk/users.conf \
     -d dougbtv/asterisk
 
 Les volumes existent donc sur les fichiers:
