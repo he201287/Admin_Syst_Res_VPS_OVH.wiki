@@ -25,8 +25,8 @@ Grâce aux fichiers de configurations déjà disponible sur le github, on peut l
 On peut ensuite lancer le container avec les volumes. Attention, il y a ici une différence entre ce que nous allons faire et les instructions du wiki de dougbtv. Nous allons devoir configurer plus de fichiers donc monter plus de volumes. Voici la commande de lancement : 
 
     docker run \
-    --name asterisk \
     -h asterisk \
+    --name asterisk \
     -p 4569:4569/udp \
     -p 5060:5060/udp \
     -p 10001:10001/udp \
