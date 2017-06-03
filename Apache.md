@@ -42,7 +42,7 @@ Cette commande est bien entendu réutilisable pour n'importequel conteneur, il s
 
 ## Apache Virtual Hosting
 
-L'association de plusieurs noms DNS à une seule addresse IP.
+Nous avons choisi le virtual hosting par nom : L'association de plusieurs noms DNS à une seule addresse IP.
 
 Dans /var/www, créer le dossier suivant:
 
