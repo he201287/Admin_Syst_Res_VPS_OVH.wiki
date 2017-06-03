@@ -1,1 +1,0 @@
-1. [Acceuil](https://github.com/he201287/Admin_Syst_Res_VPS_OVH/wiki/Le-projet)
